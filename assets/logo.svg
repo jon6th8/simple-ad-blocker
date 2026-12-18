@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">Simple Ad &amp; Tracker Blocker</title>
+  <defs>
+    <path id="shield" d="M64 16 L104 30 V62 C104 88 88 106 64 114 C40 106 24 88 24 62 V30 Z"/>
+    <clipPath id="left"><rect x="0" y="0" width="62" height="128"/></clipPath>
+    <clipPath id="right"><rect x="66" y="0" width="62" height="128"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#12151a"/>
+  <!-- the shield is split in two: amber for ads, teal for trackers -->
+  <use href="#shield" fill="#f2b441" clip-path="url(#left)"/>
+  <use href="#shield" fill="#6fd6c0" clip-path="url(#right)"/>
+  <!-- ad banner (left) and tracking target (right), cut out of the shield -->
+  <rect x="30" y="52" width="25" height="17" rx="3" fill="none" stroke="#12151a" stroke-width="4.5"/>
+  <circle cx="85" cy="60.5" r="9" fill="none" stroke="#12151a" stroke-width="4.5"/>
+  <circle cx="85" cy="60.5" r="2.6" fill="#12151a"/>
+</svg>
