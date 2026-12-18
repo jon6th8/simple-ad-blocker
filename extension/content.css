@@ -1,0 +1,23 @@
+/* Hide common ad containers left behind after requests are blocked.
+   Class matches use whole-word tokens so "head-container" or
+   "upload-wrapper" are not caught by mistake. */
+ins.adsbygoogle,
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[id^="google_ads_iframe"],
+div[id^="google_ads_"],
+div[id^="div-gpt-ad"],
+div[data-ad-slot],
+div[data-google-query-id],
+[class~="ad-banner"],
+[class~="ad-container"],
+[class~="ad-wrapper"],
+div[class^="advert"],
+div[class*=" advert"],
+div[id^="advert"],
+div[class*="sponsored-content"],
+aside[aria-label="Advertisement"],
+.ad-slot, .ad-unit, .adsbox, .banner-ad, .sponsored-ad,
+.taboola, .trc_related_container, .OUTBRAIN, [id^="taboola-"] {
+  display: none !important;
+}

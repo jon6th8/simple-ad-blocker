@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #12151a;
+      --surface: #1b2028;
+      --line: #2c333d;
+      --text: #e8ecf2;
+      --muted: #9aa5b4;
+      --ads: #f2b441;
+      --trackers: #6fd6c0;
+      --accent: #5b8cff;
+      --off: #3b4452;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 320px; padding: 14px; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    h1 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .card h2 { font-size: 13px; font-weight: 600; margin: 0; color: var(--text); }
+    .big { font-size: 34px; font-weight: 700; line-height: 1.15; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+    .card.ads .big { color: var(--ads); }
+    .card.trackers .big { color: var(--trackers); }
+    .sub { color: var(--muted); font-size: 12px; }
+    .total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .total b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .rows { margin-top: 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .row b { display: block; font-weight: 600; }
+    .row small { color: var(--muted); font-size: 12px; }
+    button.sw { width: 44px; height: 26px; border: 0; border-radius: 13px; background: var(--off); position: relative; cursor: pointer; flex: none; padding: 0; }
+    button.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    button.sw[aria-checked="true"] { background: var(--accent); }
+    button.sw[aria-checked="true"]::after { transform: translateX(18px); }
+    button.sw:disabled { opacity: .5; cursor: default; }
+    button:focus-visible { outline: 3px solid #9db8ff; outline-offset: 2px; }
+    .foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .foot p { margin: 0; color: var(--muted); font-size: 12px; }
+    #reset { flex: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+    #reset:hover { border-color: var(--muted); }
+    #msg { color: #ff8f85; font-size: 12px; min-height: 0; margin: 0 0 8px; }
+    #msg:empty { display: none; }
+    @media (prefers-reduced-motion: reduce) { button.sw::after { transition: none; } }
+  </style>
+</head>
+<body>
+  <h1>Simple Ad &amp; Tracker Blocker</h1>
+
+  <div class="stats">
+    <section class="card ads" aria-labelledby="adsTitle">
+      <h2 id="adsTitle">Ads blocked</h2>
+      <p class="big" id="adsPage">0</p>
+      <div class="sub">on this page</div>
+      <div class="total"><b id="adsTotal">0</b> all time</div>
+    </section>
+    <section class="card trackers" aria-labelledby="trkTitle">
+      <h2 id="trkTitle">Trackers blocked</h2>
+      <p class="big" id="trkPage">0</p>
+      <div class="sub">on this page</div>
+      <div class="total"><b id="trkTotal">0</b> all time</div>
+    </section>
+  </div>
+
+  <div class="rows">
+    <div class="row">
+      <div><b>Block ads</b><small>Ad requests, page clean-up, YouTube, Twitch</small></div>
+      <button class="sw" id="ads" role="switch" aria-checked="true" aria-label="Block ads" disabled></button>
+    </div>
+    <div class="row">
+      <div><b>Block trackers</b><small>Tracker requests, tracking links, privacy signal</small></div>
+      <button class="sw" id="trackers" role="switch" aria-checked="true" aria-label="Block trackers" disabled></button>
+    </div>
+  </div>
+
+  <div id="msg" role="status"></div>
+  <div class="foot">
+    <p id="note">Counts blocked requests. Ads hidden or skipped on the page are not included.</p>
+    <button id="reset" type="button">Reset totals</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
