@@ -141,9 +141,10 @@ if (COUNTING) {
   chrome.declarativeNetRequest.onRuleMatchedDebug.addListener((info) => { ready.then(() => record(info)); });
 }
 
-// A new page load in a tab starts that tab's count again
-chrome.webNavigation.onCommitted.addListener((d) => {
-  if (d.frameId !== 0) return;
+// A new page load in a tab starts that tab's count again. This uses the start of the navigation,
+// not the commit: a blocked request can arrive right as the page commits and must not be wiped.
+chrome.webNavigation.onBeforeNavigate.addListener((d) => {
+  if (d.frameId !== 0 || d.documentLifecycle === "prerender") return;
   ready.then(() => {
     delete counters.tabs[d.tabId];
     dirtyTabs.add(d.tabId);

@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="Simple Ad & Tracker Blocker logo" width="96" height="96">
+
 # Simple Ad & Tracker Blocker for Microsoft Edge
 
 A small, open-source Manifest V3 extension that blocks ads and website trackers, cleans tracking codes out of links, and has extra handling for YouTube and Twitch.
