@@ -6,6 +6,8 @@ A small, open-source Manifest V3 extension that blocks ads and website trackers,
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
+**Privacy:** this extension does not collect any information. It has no accounts, analytics or tracking, and it sends nothing anywhere. See the [privacy policy](PRIVACY.md).
+
 **Project page:** see `index.html` (served by GitHub Pages).
 
 ## Features
@@ -45,6 +47,18 @@ No accounts, analytics, network calls of its own, or remote code.
 - **Hide more elements:** add selectors to `extension/content.css`. Match whole class names (`[class~="name"]`) rather than parts of words to avoid hiding real content.
 - **Debugging:** open DevTools, go to the Console, and filter for `[SAB]`.
 - **Updating the download:** after changing anything in `extension/`, run `./build.sh` (needs `bash` and `zip`) and commit the new `downloads/simple-adblock-edge.zip`.
+
+## Privacy
+
+**This extension does not collect any information about you.**
+
+- No accounts, no analytics, no tracking, no advertising
+- It makes no network requests of its own, so nothing is sent to the developer or to anyone else
+- No remote code: the block lists are files inside the extension
+- It keeps only your two switch settings and the block counts shown in the popup, on your device. **Reset totals** clears the counts, and removing the extension deletes everything
+- It never records the addresses or contents of the pages you visit
+
+The full details, including why it asks for access to all websites and how you can check these claims yourself, are in [PRIVACY.md](PRIVACY.md).
 
 ## Permissions
 

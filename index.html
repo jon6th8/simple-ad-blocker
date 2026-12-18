@@ -53,7 +53,7 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px}
 .demo[data-on="true"] .ad{max-height:0;margin:0;padding-top:0;padding-bottom:0;opacity:0}
 .ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:14px}
 .sw{display:inline-flex;align-items:center;gap:10px;background:none;border:0;color:var(--fg);font:600 14px var(--sans);cursor:pointer;padding:4px}
-.sw .track{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .2s}
+.sw .track{flex:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .2s}
 .sw .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked="true"] .track{background:var(--accent)}
 .sw[aria-checked="true"] .track::after{transform:translateX(18px)}
@@ -90,7 +90,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       Simple Ad &amp; Tracker Blocker
     </a>
     <nav aria-label="Page sections">
-      <a href="#features">Features</a><a href="#install">Install</a><a href="#limits">Limits</a><a href="#help">Help</a>
+      <a href="#features">Features</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#limits">Limits</a><a href="#help">Help</a>
       <a href="#" data-gh="">GitHub</a>
     </nav>
   </header>
@@ -104,7 +104,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <a class="btn primary" href="downloads/simple-adblock-edge.zip" download>Download for Edge</a>
           <a class="btn ghost" href="#install">How to install</a>
         </div>
-        <p class="note">Version 1.5.0, 24 KB zip. Free, with no account, analytics or remote code.</p>
+        <p class="note">Version 1.5.0, 24 KB zip. Free. Collects no data and sends nothing anywhere.</p>
       </div>
 
       <div class="demo" id="demo" data-on="false">
@@ -150,6 +150,15 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <p class="note">Edge may warn that it can read data on all websites. That is how every ad and tracker blocker works, since it has to run on the pages you visit.</p>
   </section>
 
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <div class="prose">
+      <p><strong>Simple Ad &amp; Tracker Blocker does not collect any information about you.</strong> It has no accounts, no analytics and no tracking. It makes no network requests of its own, so nothing is sent to the developer or to anyone else, and its block lists are files inside the extension.</p>
+      <p>It keeps only your two switch settings and the block counts shown in the popup, on your device. “Reset totals” clears the counts, and removing the extension deletes everything. It never records the addresses or contents of the pages you visit.</p>
+      <p>The code is open, so you can check every claim. Read the full <a href="#" data-gh="/blob/main/PRIVACY.md">privacy policy</a> for the details, including why the extension asks for access to all websites.</p>
+    </div>
+  </section>
+
   <section id="limits">
     <h2>What to expect</h2>
     <div class="prose">
@@ -171,7 +180,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   </section>
 
   <footer>
-    <p>Simple Ad &amp; Tracker Blocker is open source. <a href="#" data-gh="">View the code on GitHub</a>.</p>
+    <p>Simple Ad &amp; Tracker Blocker is open source. <a href="#" data-gh="">View the code on GitHub</a>. <a href="#" data-gh="/blob/main/PRIVACY.md">Privacy policy</a>.</p>
   </footer>
 </div>
 
