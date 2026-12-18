@@ -1,0 +1,22 @@
+#masthead-ad,
+#player-ads,
+.video-ads,
+.ytp-ad-overlay-container,
+.ytp-ad-module,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-display-ad-renderer,
+ytd-banner-promo-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-statement-banner-renderer,
+ytd-companion-slot-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-merch-shelf-renderer,
+#related ytd-ad-slot-renderer {
+  display: none !important;
+}
+
+ytd-enforcement-message-view-model {
+  display: none !important;
+}

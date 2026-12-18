@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simple Ad Blocker for Microsoft Edge</title>
-<meta name="description" content="A small, open-source Edge extension that blocks ad and tracker requests, with extra handling for YouTube and Twitch.">
+<title>Simple Ad &amp; Tracker Blocker for Microsoft Edge</title>
+<meta name="description" content="A small, open-source Edge extension that blocks ads and website trackers, cleans tracking links, and has extra handling for YouTube and Twitch.">
 <style>
 :root{
   --bg:#f2f5f9; --fg:#14212e; --muted:#53626f; --panel:#ffffff; --line:#d6dee7;
@@ -85,7 +85,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <header class="top">
     <a class="brand" href="#top">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      Simple Ad Blocker
+      Simple Ad &amp; Tracker Blocker
     </a>
     <nav aria-label="Page sections">
       <a href="#features">Features</a><a href="#install">Install</a><a href="#limits">Limits</a><a href="#help">Help</a>
@@ -96,13 +96,13 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <main id="top">
     <div class="hero">
       <div>
-        <h1>Fewer ads. Nothing else changed.</h1>
-        <p class="lead">A small, open-source extension for Microsoft Edge. It blocks ad and tracker requests, cleans up the empty boxes they leave behind, and has extra handling for YouTube and Twitch.</p>
+        <h1>Fewer ads and trackers. Nothing else changed.</h1>
+        <p class="lead">A small, open-source extension for Microsoft Edge. It blocks ads and the trackers that follow you between sites, cleans the tracking codes out of links, and has extra handling for YouTube and Twitch.</p>
         <div class="btns">
           <a class="btn primary" href="downloads/simple-adblock-edge.zip" download>Download for Edge</a>
           <a class="btn ghost" href="#install">How to install</a>
         </div>
-        <p class="note">Version 1.3.0, 9 KB zip. Free, with no account, analytics or remote code.</p>
+        <p class="note">Version 1.5.0, 14 KB zip. Free, with no account, analytics or remote code.</p>
       </div>
 
       <div class="demo" id="demo" data-on="false">
@@ -116,8 +116,8 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
           <div class="line"></div><div class="line s"></div>
         </div>
         <div class="ctrl">
-          <button class="sw" id="sw" role="switch" aria-checked="false"><span class="track"></span>Ad blocking</button>
-          <output id="out" aria-live="polite">2 ads showing</output>
+          <button class="sw" id="sw" role="switch" aria-checked="false"><span class="track"></span>Ad and tracker blocking</button>
+          <output id="out" aria-live="polite">2 ads and 3 trackers active</output>
         </div>
       </div>
     </div>
@@ -126,12 +126,14 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="features">
     <h2>What it does</h2>
     <dl class="cols">
-      <div><dt>Blocks ad and tracker requests</dt><dd>Stops requests to common ad networks before they load, using Edge’s built-in blocking rules.</dd></div>
+      <div><dt>Blocks ad requests</dt><dd>Stops requests to common ad networks before they load, using Edge’s built-in blocking rules.</dd></div>
       <div><dt>Hides leftover ad boxes</dt><dd>Removes the empty frames and “Advertisement” slots that remain on the page.</dd></div>
       <div><dt>Handles YouTube</dt><dd>Strips ad data from video responses, skips any ad that still loads, and dismisses the ad blocker warning popup.</dd></div>
       <div><dt>Handles Twitch</dt><dd>Hides ad banners and mutes the stream while an ad plays, then restores it.</dd></div>
-      <div><dt>One switch</dt><dd>The toolbar button turns every feature on or off together, and remembers your choice.</dd></div>
-      <div><dt>Stays on your device</dt><dd>Everything runs locally. The extension sends nothing anywhere and loads no outside code.</dd></div>
+      <div><dt>Blocks trackers</dt><dd>Stops requests to more than 80 analytics, session-recording and tracking-pixel services, plus third-party tracking beacons.</dd></div>
+      <div><dt>Cleans tracking links</dt><dd>Removes utm_source, fbclid, gclid and about 35 other tracking codes from the addresses you open. The rest of the address stays as it was.</dd></div>
+      <div><dt>Sends a privacy signal</dt><dd>Tells sites you opt out of the sale or sharing of your data, using Global Privacy Control. Each site decides whether to honor it.</dd></div>
+      <div><dt>Counts what it blocks</dt><dd>A dark popup shows ads and trackers as two separate numbers, for the current page and all time, with a separate switch for each. Everything runs on your device, and nothing is sent anywhere.</dd></div>
     </dl>
   </section>
 
@@ -141,9 +143,9 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       <li><strong>Get the files.</strong> <a href="downloads/simple-adblock-edge.zip" download>Download the zip</a> and unzip it. You’ll get a folder named <code>simple-adblock-edge</code>.</li>
       <li><strong>Open the extensions page.</strong> In Edge, go to <code>edge://extensions</code> and turn on <strong>Developer mode</strong>.</li>
       <li><strong>Load it.</strong> Click <strong>Load unpacked</strong> and choose the unzipped <code>simple-adblock-edge</code> folder, the one that contains <code>manifest.json</code>.</li>
-      <li><strong>Pin it.</strong> Open the puzzle-piece menu and pin Simple Ad Blocker so the on/off switch is one click away.</li>
+      <li><strong>Pin it.</strong> Open the puzzle-piece menu and pin Simple Ad &amp; Tracker Blocker so the switches are one click away.</li>
     </ol>
-    <p class="note">Edge may warn that it can read data on all websites. That is how every ad blocker works, since it has to run on the pages you visit.</p>
+    <p class="note">Edge may warn that it can read data on all websites. That is how every ad and tracker blocker works, since it has to run on the pages you visit.</p>
   </section>
 
   <section id="limits">
@@ -151,7 +153,9 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="prose">
       <p><strong>Twitch ads are only hidden, not removed.</strong> Twitch puts ads inside the video stream itself, so an extension can’t cut them out. This one mutes and hides them while they run.</p>
       <p><strong>YouTube and Twitch change often.</strong> The features for those sites rely on page details that can change without notice. When they do, they may stop working until the code is updated.</p>
-      <p><strong>The block list is small.</strong> It covers well-known ad networks, not the thousands of entries in large filter lists.</p>
+      <p><strong>The counters count blocked requests only.</strong> Ads that are hidden on the page or skipped on YouTube aren’t included. Counting works because you load the extension unpacked, as in the steps above.</p>
+      <p><strong>The block lists are small.</strong> They cover well-known ad and tracking services, not the thousands of entries in large filter lists.</p>
+      <p><strong>Tracker blocking is not complete privacy protection.</strong> It doesn’t stop browser fingerprinting or hide your IP address, and sites can still set their own cookies. Edge’s built-in Tracking prevention (Settings, Privacy, search, and services) works well alongside it. The privacy signal is a request, not a guarantee.</p>
       <p><strong>Use is at your discretion.</strong> Some sites’ terms don’t allow ad blockers. This project is not affiliated with Microsoft, Google, YouTube or Twitch.</p>
     </div>
   </section>
@@ -159,13 +163,13 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="help">
     <h2>If something goes wrong</h2>
     <details><summary>Ads still show on YouTube</summary><p>Press F12, open the Console tab, and type <code>[SAB]</code> in the filter box. Reload the video and copy what appears, then <a href="#" data-gh="/issues">open an issue</a> with it.</p></details>
-    <details><summary>A video won’t load or a page looks broken</summary><p>Click the toolbar button to turn blocking off, then reload the page. If that fixes it, report the site in an <a href="#" data-gh="/issues">issue</a> so the cause can be found.</p></details>
-    <details><summary>The popup shows an error</summary><p>Go to <code>edge://extensions</code> and click the reload icon on Simple Ad Blocker, then try again.</p></details>
-    <details><summary>Can I add my own rules?</summary><p>Yes. Add domains to <code>extension/rules.json</code> (each rule needs a unique <code>id</code>) or selectors to <code>extension/content.css</code>, then reload the extension.</p></details>
+    <details><summary>A video won’t load or a page looks broken</summary><p>Open the toolbar popup and turn off <strong>Block trackers</strong>, then reload the page. If it still looks wrong, turn off <strong>Block ads</strong> too. Whichever switch fixes it tells you where the cause is, so <a href="#" data-gh="/issues">open an issue</a> naming the site.</p></details>
+    <details><summary>The popup shows an error</summary><p>Go to <code>edge://extensions</code> and click the reload icon on Simple Ad &amp; Tracker Blocker, then try again.</p></details>
+    <details><summary>Can I add my own rules?</summary><p>Yes. Add domains to <code>extension/rules.json</code> for ads or <code>extension/tracker_rules.json</code> for trackers (each rule needs a unique <code>id</code> within its file), or add selectors to <code>extension/content.css</code>. Then reload the extension.</p></details>
   </section>
 
   <footer>
-    <p>Simple Ad Blocker is open source. <a href="#" data-gh="">View the code on GitHub</a>.</p>
+    <p>Simple Ad &amp; Tracker Blocker is open source. <a href="#" data-gh="">View the code on GitHub</a>.</p>
   </footer>
 </div>
 
@@ -183,7 +187,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   function set(on){
     demo.setAttribute("data-on", on);
     sw.setAttribute("aria-checked", on);
-    out.textContent = on ? "2 ads blocked" : "2 ads showing";
+    out.textContent = on ? "2 ads and 3 trackers blocked" : "2 ads and 3 trackers active";
   }
   var touched = false;
   sw.addEventListener("click", function(){ touched = true; set(sw.getAttribute("aria-checked") !== "true"); });

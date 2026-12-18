@@ -1,0 +1,8 @@
+[data-a-target="video-ad-label"],
+[data-test-selector="sad-overlay"],
+.stream-display-ad__container,
+.player-ad-overlay,
+[class~="ad-banner"],
+.tw-ad-banner {
+  display: none !important;
+}

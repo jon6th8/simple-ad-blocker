@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the extension
+        run: |
+          mkdir -p dist/simple-adblock-edge
+          cp -r extension/. dist/simple-adblock-edge/
+          rm -rf dist/simple-adblock-edge/_metadata
+          (cd dist && zip -qr simple-adblock-edge.zip simple-adblock-edge)
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/simple-adblock-edge.zip
+          --title "$GITHUB_REF_NAME" --generate-notes
